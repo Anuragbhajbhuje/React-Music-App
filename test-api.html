@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>JSON Server Test</h1>
+    <button onclick="testAPI()">Test API Connection</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:3005/songs');
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h3>✅ Success!</h3>
+                    <p>Found ${data.length} songs</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3>❌ Error!</h3>
+                    <p>${error.message}</p>
+                    <p>Make sure JSON server is running on port 3005</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
